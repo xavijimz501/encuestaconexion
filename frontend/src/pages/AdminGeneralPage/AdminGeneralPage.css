@@ -1,0 +1,84 @@
+/* =========================
+   DASHBOARD BASE
+========================= */
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================
+   GENDER BREAKDOWN (DashboardStats)
+========================= */
+.report-section {
+    margin: 20px 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+}
+
+.report-section h3 {
+    margin: 0 0 16px;
+}
+
+.report-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.gender-breakdown {
+  margin-top: 15px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.gender-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gender-row:last-child {
+  border-bottom: none;
+}
+
+/* Contenedor general del tab */
+.tab-content-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+/* DashboardFilters ocupa todo el ancho */
+.tab-content-dashboard > .dashboard-filters {
+  width: 100%;
+}
+
+/* Contenedor de los SurveyPanels */
+.survey-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Responsive: apilar en pantallas pequeñas */
+@media (max-width: 800px) {
+  .survey-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* DashboardStats ocupa todo el ancho */
+.tab-content-dashboard > .dashboard-stats {
+  width: 100%;
+}

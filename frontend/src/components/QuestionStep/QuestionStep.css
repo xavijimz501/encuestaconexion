@@ -1,0 +1,221 @@
+/* Fondo general */
+.question-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3c7765, #132222);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* Tarjeta blanca */
+.question-card {
+  background: white;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Paso */
+.step {
+  color: #124d93;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1c948d, #344a94);
+  transition: width 0.3s ease;
+}
+
+/* Pregunta */
+.question-title {
+  font-size: 16px;
+  margin-bottom: 30px;
+  color: #132222;
+}
+
+/* Botones de opción */
+.option-btn {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(90deg, #1c948d, #344a94);
+  transition: 0.2s ease;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #8cb336, #124d93);
+}
+
+/* Botón principal */
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(90deg, #8cb336, #124d93);
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin-top: 20px;
+}
+
+.primary-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* Input */
+.text-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid #1c948d;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #344a94;
+}
+
+/* Checkboxes */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.checkbox-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: white;
+
+  background: linear-gradient(90deg, #1c948d, #344a94);
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  user-select: none;
+}
+
+.checkbox-item input {
+  display: none;
+}
+
+.checkbox-item:hover {
+  transform: translateY(-2px);
+}
+
+
+
+.checkbox-item.checked {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  transform: scale(0.98);
+  background: linear-gradient(90deg, #00c6a7, #3b82f6);
+  border: 2px solid #ffffff;
+  color: white;
+}
+
+/* Stars */
+.stars-container {
+  display: flex;
+  gap: 12px;
+  font-size: 2.5rem;
+  cursor: pointer;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.star {
+  color: #ccc;
+  transition: all 0.2s ease;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+.star.active {
+  color: #ffc107;
+  text-shadow: 0 4px 12px rgba(255, 193, 7, 0.6);
+}
+
+.stars-feedback {
+  text-align: center;
+  margin-top: 12px;
+  font-weight: 600;
+  color: #3c7765;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid #1c948d;
+  color: #1c948d;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.secondary-btn:hover {
+  background: #1c948d;
+  color: white;
+}
+
+.select-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.highlight-question {
+  font-weight: 600;
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  font-size: 1.1em;
+}

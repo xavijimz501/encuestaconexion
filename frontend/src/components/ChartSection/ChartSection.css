@@ -1,0 +1,43 @@
+/* ChartSection.css */
+.chart-section {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.chart-section h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.chart-section select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  max-width: 400px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.chart-section select:focus {
+  border-color: #40a9ff;
+}
+
+.chart-container {
+  width: 100%;
+  min-height: 300px;
+}
+
+/* Si quieres centrar la gráfica */
+.chart-section .chart-container > div {
+  width: 100% !important;
+  height: 100% !important;
+}

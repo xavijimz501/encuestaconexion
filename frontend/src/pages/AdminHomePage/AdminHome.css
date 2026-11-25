@@ -1,0 +1,77 @@
+.survey-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 32px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================
+   SELECTS
+========================= */
+
+.survey-select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  font-size: 15px;
+  background: #f8fafc;
+  transition: 0.2s ease;
+}
+
+.survey-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.survey-btn {
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.survey-btn.primary {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+}
+
+.survey-btn.primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.survey-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   DESKTOP LAYOUT
+========================= */
+
+@media (min-width: 768px) {
+  .survey-container {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .survey-select {
+    flex: 1;
+  }
+}
