@@ -66,6 +66,7 @@ El sistema implementa una arquitectura desacoplada basada en cliente-servidor co
    - Tan pronto como se detecta conectividad en el navegador, se realiza la sincronización automática con la base de datos.
 
 ### 2. Módulos Administrativos y Paneles de Control
+- **Login (`/encuesta/admin/login`)**
 - **Panel General (`/admin/general`)**: Dirigido a roles como `DGMCAP` y `Administrador` para registrar y editar métricas de asistencia por entidad federativa, iniciativas, roles y nubes de palabras.
 - **Panel DGCT / Informes (`/admin/dgct`)**: Registro y seguimiento del informe del rally por escuela y estado, evaluando métricas por estación (estación 1 a 5), mejoras y contratiempos.
 - **Dashboards de Métricas (`/admin/dashboard` y `/admin/consulta`)**:

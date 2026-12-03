@@ -264,6 +264,32 @@ async function getCatSchoolsECController(req, res) {
     return res.status(500).json(responseApi.responseApiData(false, "error en getCatSchoolsECController", null));
   }
 }
+
+async function createSchoolController(req, res) {
+  try {
+    const { id_entidad, nombre_instituto, nivel } = req.body;
+    if (!id_entidad || !nombre_instituto || !nivel) {
+      return res.status(400).json(responseApi.responseApiData(false, "Faltan campos obligatorios (id_entidad, nombre_instituto, nivel)", null));
+    }
+
+    const resp = await generalService.createSchoolService(req.body);
+    return res.status(201).json(responseApi.responseApiData(true, "Escuela registrada correctamente", resp));
+  } catch (error) {
+    console.error("Error en createSchoolController", error);
+    return res.status(500).json(responseApi.responseApiData(false, "Error al registrar escuela", null));
+  }
+}
+
+async function deleteSchoolController(req, res) {
+  try {
+    const { id } = req.params;
+    await generalService.deleteSchoolService(id);
+    return res.status(200).json(responseApi.responseApiData(true, "Escuela eliminada correctamente", null));
+  } catch (error) {
+    console.error("Error en deleteSchoolController", error);
+    return res.status(500).json(responseApi.responseApiData(false, "Error al eliminar escuela", null));
+  }
+}
 async function getStatsBySchoolsController(req, res) {
   try {
     const { idestado } = req.params;
@@ -348,6 +374,8 @@ module.exports = {
   getCatMSController,
   getCatTECNMController,
   getCatSchoolsECController,
+  createSchoolController,
+  deleteSchoolController,
   getStatsBySchoolsController,
   getStatsBySchoolsByGenderController,
   getCatInitiativesController,

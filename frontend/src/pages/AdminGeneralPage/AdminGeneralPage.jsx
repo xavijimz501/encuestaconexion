@@ -14,6 +14,7 @@ import { Button, Modal, Tabs } from "antd";
 import SessionManager from "../../components/SessionManager/SessionManager";
 import Informe from "../../components/Informe";
 import GenerarInformes from "../../components/DashboardInformesExcel/DashboardInformesExcel";
+import AdminSchools from "../../components/AdminSchools/AdminSchools";
 
 export default function AdminGeneralPage() {
     // --- Estados del dashboard principal ---
@@ -113,7 +114,7 @@ export default function AdminGeneralPage() {
                 <div className="report-section">
                     <h3>Generar informes</h3>
 
-                   <GenerarInformes states={states} />
+                    <GenerarInformes states={states} />
                 </div>
 
                 <div className="survey-panels">
@@ -172,6 +173,11 @@ export default function AdminGeneralPage() {
             key: '3',
             label: 'Informe Rally',
             children: <Informe />,
+        },
+        {
+            key: '4',
+            label: 'Administrar escuelas',
+            children: <AdminSchools states={states} />,
         },
 
     ];

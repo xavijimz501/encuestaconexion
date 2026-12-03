@@ -277,10 +277,95 @@ async function getReporteEncuestaService(estadoId, nivel) {
     return Array.isArray(rows?.[0]) ? rows[0] : rows;
 }
 
+async function catSchoolsECService() {
+    const [rows] = await db.query(`
+        SELECT
+            id,
+            id_entidad,
+            clave_plantel,
+            id_zona,
+            entidad,
+            municipio,
+            nombre_instituto,
+            nivel,
+            total_matricula,
+            numero_encuestas,
+            hombres,
+            mujeres,
+            createdAt
+        FROM cat_schools_ec
+        ORDER BY id DESC
+    `);
+    return rows;
+}
+
+async function createSchoolService(data) {
+    const {
+        id_entidad,
+        clave_plantel = null,
+        id_zona = null,
+        entidad = null,
+        municipio = null,
+        nombre_instituto,
+        nivel,
+        total_matricula = null,
+        numero_encuestas = null,
+        hombres = null,
+        mujeres = null,
+    } = data;
+
+    let entidadNombre = entidad;
+    if (!entidadNombre && id_entidad) {
+        const [entidadRows] = await db.query(
+            "SELECT entidad_federativa FROM cat_claves_entidades WHERE id_entidad = ? LIMIT 1",
+            [id_entidad]
+        );
+        entidadNombre = entidadRows[0]?.entidad_federativa || null;
+    }
+
+    const [result] = await db.query(
+        `INSERT INTO cat_schools_ec (
+            id_entidad,
+            clave_plantel,
+            id_zona,
+            entidad,
+            municipio,
+            nombre_instituto,
+            nivel,
+            total_matricula,
+            numero_encuestas,
+            hombres,
+            mujeres
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+            id_entidad,
+            clave_plantel,
+            id_zona,
+            entidadNombre,
+            municipio,
+            nombre_instituto,
+            nivel,
+            total_matricula,
+            numero_encuestas,
+            hombres,
+            mujeres,
+        ]
+    );
+
+    return { id: result.insertId, entidad: entidadNombre };
+}
+
+async function deleteSchoolService(id) {
+    await db.query("DELETE FROM cat_schools_ec WHERE id = ?", [id]);
+}
+
 module.exports = {
     catStatesService,
     catMSService,
     catTECNMService,
+    catSchoolsECService,
+    createSchoolService,
+    deleteSchoolService,
     getStatsBySchoolsService,
     getStatsBySchoolsByGenderService,
     catInitiativesService,

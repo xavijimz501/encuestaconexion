@@ -61,6 +61,12 @@ export const getCatTECNM = () =>
 export const getCatSchools = () =>
   axios.get(`${APIurl}/getschools`);
 
+export const createSchool = (data) =>
+  axios.post(`${APIurl}/schools`, data);
+
+export const deleteSchool = (id) =>
+  axios.delete(`${APIurl}/schools/${id}`);
+
 export const getStatsBySchools = (idestado) =>
   axios.get(`${APIurl}/survey/stats/${idestado}`);
 

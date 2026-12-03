@@ -10,6 +10,8 @@ router.get(`${prefix}/getestados`, generalController.getCatStatesController);
 router.get(`${prefix}/getms`, generalController.getCatMSController);
 router.get(`${prefix}/gettecnm`, generalController.getCatTECNMController);
 router.get(`${prefix}/getschools`, generalController.getCatSchoolsECController);
+router.post(`${prefix}/schools`, generalController.createSchoolController);
+router.delete(`${prefix}/schools/:id`, generalController.deleteSchoolController);
 router.get(
   `${prefix}/survey/stats/:idestado`,
   generalController.getStatsBySchoolsController,
