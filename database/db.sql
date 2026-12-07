@@ -5,6 +5,7 @@ CREATE TABLE `survey_active_ec` (
   `nivel` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `estadoId` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `escuelaId` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
+  `ronda` int NOT NULL DEFAULT '1',
   `isActive` tinyint DEFAULT NULL,
   `createdAt` datetime DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
@@ -41,11 +42,13 @@ CREATE TABLE `responses_ec` (
   `state_id` int DEFAULT NULL,
   `nivel` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
   `school_id` int DEFAULT NULL,
+  `ronda` int NOT NULL DEFAULT '1',
   `session_id` int DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `id` (`id`) USING BTREE,
-  KEY `idx_responses_school` (`school_id`)
+  KEY `idx_responses_school` (`school_id`),
+  KEY `idx_responses_school_ronda` (`school_id`, `ronda`)
 ) ENGINE = InnoDB AUTO_INCREMENT = 10299 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_spanish_ci;
 
 CREATE TABLE `answers_ec` (

@@ -8,7 +8,6 @@ import "./SurveyPage.css";
 import Swal from "sweetalert2";
 
 export default function SurveyPage() {
-    const surveyId = 2;
     const { nivel } = useParams();
 
     const [questions, setQuestions] = useState([]);
@@ -246,7 +245,7 @@ export default function SurveyPage() {
         console.log("survecontext", survey)
 
         const payload = {
-            surveyId: 2, //provicional
+            surveyId: survey[0].id,
             answers: updatedAnswers,
             estadoId: survey[0].estadoId,
             nivel

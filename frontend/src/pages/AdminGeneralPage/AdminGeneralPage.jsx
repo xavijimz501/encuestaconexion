@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { socket } from "../../utils/socket";
 import "./AdminGeneralPage.css";
 import AdminHome from "../AdminHomePage/AdminHome";
-import { closeSurvey, getActiveSurveys, activateSurvey } from "../../services/survey.api";
+import { closeSurvey, getActiveSurveys, activateSurvey, getEscuelas } from "../../services/survey.api";
 import { getStatsBySchools, getStatsBySchoolsAndGender, getCatStates } from "../../services/general.api";
 import SurveyPanel from "../../components/SurveyPanel/SurveyPanel";
 import DashboardFilters from "../../components/DashboardFilters/DashboardFilters";
@@ -24,6 +24,9 @@ export default function AdminGeneralPage() {
     // --- Estados del modal ---
     const [modalStateId, setModalStateId] = useState("");
     const [modalNivel, setModalNivel] = useState("media");
+    const [modalSchoolId, setModalSchoolId] = useState("");
+    const [modalRonda, setModalRonda] = useState("1");
+    const [schools, setSchools] = useState([]);
     const [sessionModalOpen, setSessionModalOpen] = useState(false);
 
     const [stateId, setStateId] = useState("");
@@ -38,6 +41,7 @@ export default function AdminGeneralPage() {
     useEffect(() => {
         loadStates();
         loadActiveSurveys();
+        getEscuelas().then(({ data }) => setSchools(data.data || [])).catch(console.error);
     }, []);
 
     const loadStates = async () => {
@@ -68,6 +72,11 @@ export default function AdminGeneralPage() {
         loadModalStats();
     }, [modalStateId, modalNivel]);
 
+    // La escuela debe volver a seleccionarse cuando cambia el estado o el nivel.
+    useEffect(() => {
+        setModalSchoolId("");
+    }, [modalStateId, modalNivel]);
+
     // --- Funciones ---
     const handleClose = async (id) => {
         if (!id) return;
@@ -80,11 +89,17 @@ export default function AdminGeneralPage() {
     };
 
     const startSurvey = async () => {
-        if (!modalStateId) return alert("Selecciona estado");
-        if (sessions[modalNivel]) return alert(`Ya existe una encuesta activa para nivel ${modalNivel}`);
+        if (!modalStateId || !modalSchoolId) return alert("Selecciona estado e instituto");
+        if (!Number.isInteger(Number(modalRonda)) || Number(modalRonda) < 1) return alert("Indica una ronda válida");
 
         try {
-            await activateSurvey(modalNivel, { estadoId: modalStateId, escuelaId: 12, nombre: "Encuesta Marzo" });
+            const school = schools.find(s => String(s.id) === String(modalSchoolId));
+            await activateSurvey(modalNivel, {
+                estadoId: modalStateId,
+                escuelaId: Number(modalSchoolId),
+                ronda: Number(modalRonda),
+                nombre: `${school?.nombre_instituto || "Encuesta"} - Ronda ${modalRonda}`
+            });
             await loadActiveSurveys();
             setSessionModalOpen(false);
         } catch {
@@ -107,6 +122,11 @@ export default function AdminGeneralPage() {
                     setStateId={setModalStateId}
                     nivel={modalNivel}
                     setNivel={setModalNivel}
+                    schools={schools}
+                    schoolId={modalSchoolId}
+                    setSchoolId={setModalSchoolId}
+                    ronda={modalRonda}
+                    setRonda={setModalRonda}
                     startSurvey={startSurvey}
                     showStartButton={true}
                 />

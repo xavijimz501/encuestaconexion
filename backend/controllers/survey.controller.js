@@ -37,7 +37,11 @@ async function saveReponseController(req, res) {
         return res.status(200).json(responseApi.responseApiData(true, "respuestas guardadas", responseId));
     } catch (error) {
         console.error("Error al guardar las respuestas en el servidor: ", error);
-        return res.status(500).json(responseApi.responseApiData(false, "error al guardar en el servidor", null));
+        return res.status(500).json(responseApi.responseApiData(
+            false,
+            `error al guardar en el servidor: ${error.message}`,
+            null
+        ));
     }
 
 }
@@ -45,16 +49,17 @@ async function saveReponseController(req, res) {
 async function activeSurveyControlller(req, res) {
     try {
         const nivel = req.params.nivel;
-        const { estadoId, escuelaId, nombre } = req.body;
+        const { estadoId, escuelaId, ronda, nombre } = req.body;
 
-        if (!estadoId || !escuelaId) {
-            return res.status(400).json(responseApi.responseApiData(false, "estadoId y escuelaId son requeridos", null));
+        if (!estadoId || !escuelaId || !Number.isInteger(Number(ronda)) || Number(ronda) < 1) {
+            return res.status(400).json(responseApi.responseApiData(false, "estadoId, escuelaId y una ronda válida son requeridos", null));
         }
 
         const response = await surveyService.activeSurveyService(
             nivel,
             estadoId,
             escuelaId,
+            Number(ronda),
             nombre
         );
 

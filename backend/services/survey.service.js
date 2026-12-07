@@ -82,26 +82,31 @@ async function saveSurveyResponseService(surveyId, answers, nivel, estadoId) {
     try {
         await conn.beginTransaction();
 
-        const [school] = await conn.query(
-            `SELECT * FROM mindbuengob.cat_schools_ec WHERE id_entidad = ? AND nivel = ?;`,
-            [estadoId, nivel]
+        const [active] = await conn.query(
+            `SELECT s.escuelaId, s.ronda, s.estadoId, s.nivel
+             FROM survey_active_ec s
+             WHERE s.id = ? AND s.isActive = 1
+               AND s.estadoId = ? AND s.nivel = ?`,
+            [surveyId, estadoId, nivel]
         );
 
-        if (!school.length) {
-            throw new Error("Escuela inválida");
+        if (!active.length) {
+            throw new Error("Encuesta activa inválida o cerrada");
         }
 
-        const school_id = school[0].id;
+        const school_id = active[0].escuelaId;
+        const ronda = active[0].ronda;
 
         const [responseResult] = await conn.query(
             `INSERT INTO responses_ec 
-             (survey_id, state_id, nivel, school_id, session_id, created_at)
-             VALUES (?, ?, ?, ?, ?, NOW())`,
+             (survey_id, state_id, nivel, school_id, ronda, session_id, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, NOW())`,
             [
                 surveyId,
                 estadoId,
                 nivel,
                 school_id,
+                ronda,
                 null
             ]
         );
@@ -183,24 +188,25 @@ async function saveSurveyResponseService(surveyId, answers, nivel, estadoId) {
     }
 }
 
-async function activeSurveyService(nivel, estadoId, escuelaId, nombre = null) {
+async function activeSurveyService(nivel, estadoId, escuelaId, ronda, nombre = null) {
     await db.query(
-        "UPDATE survey_active_ec SET isActive = false WHERE nivel = ?",
-        [nivel]
+        "UPDATE survey_active_ec SET isActive = false WHERE nivel = ? AND estadoId = ? AND escuelaId = ?",
+        [nivel, estadoId, escuelaId]
     );
 
     const token = crypto.randomUUID();
 
     const result = await db.query(
         `INSERT INTO survey_active_ec 
-        (nombre, token, nivel, estadoId, escuelaId, isActive, createdAt)
-        VALUES (?, ?, ?, ?, ?, true, NOW())`,
+        (nombre, token, nivel, estadoId, escuelaId, ronda, isActive, createdAt)
+        VALUES (?, ?, ?, ?, ?, ?, true, NOW())`,
         [
             nombre || `Encuesta ${nivel}`,
             token,
             nivel,
             estadoId,
-            escuelaId
+            escuelaId,
+            ronda
         ]
     );
     return {
@@ -212,7 +218,7 @@ async function activeSurveyService(nivel, estadoId, escuelaId, nombre = null) {
 async function getActiveSurveyService(nivel) {
     const [rows] = await db.query(
         `SELECT * FROM survey_active_ec 
-             WHERE nivel = ? 
+            WHERE nivel = ?
              AND isActive = true 
              LIMIT 1`,
         [nivel]

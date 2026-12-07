@@ -5,7 +5,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { socket } from "../utils/socket";
 
 export default function SurveyPage() {
-    const surveyId = 2;
     const { nivel } = useParams();
 
     const [questions, setQuestions] = useState([]);
@@ -226,7 +225,7 @@ export default function SurveyPage() {
         } else {
             const survey = JSON.parse(localStorage.getItem("survey"));
             console.log("Survey completed with answers:", updatedAnswers);
-            await saveResponses(surveyId, updatedAnswers, survey[0].estadoId, nivel);
+            await saveResponses(survey[0].id, updatedAnswers, survey[0].estadoId, nivel);
             socket.emit("survey:completed", nivel);
             sessionStorage.removeItem("surveyStarted");
             navigate("/survey/end");
